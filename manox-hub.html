@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Manox Hub | Xit Remote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#080506;--fg:#f2f2f4;--mut:rgba(255,255,255,.52);--mut2:rgba(255,255,255,.28);
+  --line:rgba(255,255,255,.1);--card:rgba(255,255,255,.035);
+  --accent:#e11d2e;--accentH:#ff3b4b;--danger:#ff5a5f;--ok:#2fd27a;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:420px;margin:0 auto;padding:22px 18px 120px;min-height:100vh;position:relative;z-index:2}
+.hidden{display:none!important}
+.mono{font-family:var(--mono)}
+
+/* fundo */
+.stage{position:fixed;inset:0;z-index:0;opacity:.38;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(52px);animation:float 30s infinite alternate ease-in-out}
+.b1{width:280px;height:280px;left:-14%;top:-8%;background:radial-gradient(circle,#8b1520,transparent 68%);animation-duration:31s}
+.b2{width:240px;height:240px;right:-16%;top:22%;background:radial-gradient(circle,#6b1018,transparent 68%);animation-duration:38s;animation-delay:-12s}
+.b3{width:250px;height:250px;left:-12%;bottom:2%;background:radial-gradient(circle,#5a0e15,transparent 68%);animation-duration:35s;animation-delay:-20s}
+.b4{width:210px;height:210px;right:-10%;bottom:-8%;background:radial-gradient(circle,#7a1220,transparent 68%);animation-duration:28s;animation-delay:-7s}
+@keyframes float{0%{transform:translate(0,0)}50%{transform:translate(5vw,4vh)}100%{transform:translate(-4vw,-3vh)}}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;animation:rise .5s ease both}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#9a1420);
+  display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.5px;
+  box-shadow:0 8px 24px rgba(225,29,46,.4)}
+.brand h1{font-size:15px;font-weight:700;letter-spacing:.3px;line-height:1.2}
+.brand span{display:block;font-family:var(--mono);font-size:10px;color:var(--mut2);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.status{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ok)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;
+  animation:rise .55s ease both}
+.card:nth-child(2){animation-delay:.05s}
+.card:nth-child(3){animation-delay:.1s}
+.card:nth-child(4){animation-delay:.15s}
+.card h2{font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut2);margin-bottom:16px;
+  font-family:var(--mono);display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:3px;height:12px;background:var(--accent);border-radius:2px}
+
+/* toggle row */
+.row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none;padding-bottom:0}
+.row:first-of-type{padding-top:0}
+.row .info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.row .name{font-size:14.5px;font-weight:550;letter-spacing:.2px}
+.row .desc{font-size:11.5px;color:var(--mut);line-height:1.4}
+.sw{position:relative;width:48px;height:28px;flex:0 0 48px}
+.sw input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.08);border:1px solid var(--line);
+  border-radius:999px;transition:.28s}
+.slider::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;
+  border-radius:50%;transition:.28s cubic-bezier(.2,1,.3,1);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sw input:checked+.slider{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px rgba(225,29,46,.4)}
+.sw input:checked+.slider::before{transform:translateX(20px)}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:1.2px;
+  text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:8px}
+.badge.ok{background:rgba(47,210,122,.12);color:var(--ok);border:1px solid rgba(47,210,122,.25)}
+.badge.warn{background:rgba(255,90,95,.1);color:var(--danger);border:1px solid rgba(255,90,95,.22)}
+.badge.blue{background:rgba(225,29,46,.12);color:var(--accent);border:1px solid rgba(225,29,46,.25)}
+
+/* action bar */
+.actions{display:flex;gap:10px;margin-top:6px;margin-bottom:18px;animation:rise .6s .2s ease both}
+.btn{flex:1;padding:15px;border:none;border-radius:12px;cursor:pointer;font-size:12.5px;font-weight:700;
+  letter-spacing:1.6px;text-transform:uppercase;transition:.25s;font-family:"Inter",sans-serif}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(225,29,46,.32)}
+.btn.primary:hover{background:var(--accentH);box-shadow:0 12px 36px rgba(225,29,46,.45)}
+.btn.primary:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.03)}
+.btn.load{color:transparent;position:relative;pointer-events:none}
+.btn.load::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* footer status */
+.foot{text-align:center;margin-top:8px;animation:rise .6s .25s ease both}
+.foot p{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut2)}
+.foot .ver{color:var(--mut);margin-top:4px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(18px);z-index:40;opacity:0;pointer-events:none;
+  background:#141418;border:1px solid var(--line);color:var(--fg);padding:12px 18px;border-radius:12px;font-size:13px;
+  font-weight:500;transition:.28s;box-shadow:0 12px 40px rgba(0,0,0,.45);max-width:90%}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(47,210,122,.35);color:var(--ok)}
+.toast.e{border-color:rgba(255,90,95,.35);color:var(--danger)}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* stream mode overlay */
+.stream-overlay{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.stream-overlay.on{display:flex}
+.stream-overlay h3{font-size:18px;font-weight:700}
+.stream-overlay p{color:var(--mut);font-size:13.5px;text-align:center;max-width:260px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">MX</div>
+      <div>
+        <h1>Manox Hub</h1>
+        <span>Xit Remote</span>
+      </div>
+    </div>
+    <div class="status"><span class="dot"></span> Online</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="btnInject">Injetar</button>
+    <button class="btn ghost" id="btnReset">Reset</button>
+  </div>
+
+  <!-- AIMBOT -->
+  <div class="card">
+    <h2>Aimbot</h2>
+    <div class="row">
+      <div class="info">
+        <div class="name">Aimbot Legit <span class="badge blue">Soft</span></div>
+        <div class="desc">Suavização natural, FOV baixo</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="aim_legit"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">Aimbot Rage <span class="badge warn">Hard</span></div>
+        <div class="desc">Snap instantâneo, FOV amplo</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="aim_rage"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <!-- ESP -->
+  <div class="card">
+    <h2>ESP Visual</h2>
+    <div class="row">
+      <div class="info">
+        <div class="name">ESP Caixa</div>
+        <div class="desc">Box 2D em inimigos</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="esp_box"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">ESP Linha</div>
+        <div class="desc">Tracer do centro da tela</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="esp_line"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">ESP Vida</div>
+        <div class="desc">Barra de HP lateral</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="esp_hp"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">ESP Nome</div>
+        <div class="desc">Nome + distância</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="esp_name"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">ESP 3D</div>
+        <div class="desc">Box em perspectiva</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="esp_3d"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <!-- BYPASS / UTILS -->
+  <div class="card">
+    <h2>Bypass & Utils</h2>
+    <div class="row">
+      <div class="info">
+        <div class="name">Bypass SS <span class="badge ok">Safe</span></div>
+        <div class="desc">Oculta overlay em screenshots</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="bypass_ss"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div class="info">
+        <div class="name">Stream Mode</div>
+        <div class="desc">Esconde menu na captura de tela</div>
+      </div>
+      <label class="sw"><input type="checkbox" data-key="stream_mode"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>Manox Hub · Xit Remote</p>
+    <p class="ver">v2.4.1 · Fake Panel · Demo</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="stream-overlay" id="streamOverlay">
+  <h3>Stream Mode</h3>
+  <p>Menu oculto. Desative Stream Mode no painel para voltar.</p>
+</div>
+
+<script>
+(function(){
+  const keys = [
+    'aim_legit','aim_rage','esp_box','esp_line','esp_hp','esp_name','esp_3d','bypass_ss','stream_mode'
+  ];
+  const state = {};
+  keys.forEach(k => state[k] = false);
+
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function toast(msg, type){
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.className = 'toast show' + (type ? ' '+type : '');
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  // bind toggles
+  document.querySelectorAll('input[data-key]').forEach(inp => {
+    const key = inp.dataset.key;
+    inp.addEventListener('change', () => {
+      state[key] = inp.checked;
+      // exclusive aimbot
+      if(key === 'aim_legit' && inp.checked){
+        state.aim_rage = false;
+        const r = document.querySelector('input[data-key="aim_rage"]');
+        if(r) r.checked = false;
+      }
+      if(key === 'aim_rage' && inp.checked){
+        state.aim_legit = false;
+        const l = document.querySelector('input[data-key="aim_legit"]');
+        if(l) l.checked = false;
+      }
+      // stream mode overlay
+      if(key === 'stream_mode'){
+        document.getElementById('streamOverlay').classList.toggle('on', inp.checked);
+      }
+      const label = inp.closest('.row').querySelector('.name').childNodes[0].textContent.trim();
+      toast(label + (inp.checked ? ' · ON' : ' · OFF'), inp.checked ? 'ok' : '');
+    });
+  });
+
+  // inject button (fake) + open Free Fire
+  const btnInject = document.getElementById('btnInject');
+  btnInject.addEventListener('click', () => {
+    btnInject.classList.add('load');
+    btnInject.disabled = true;
+    setTimeout(() => {
+      btnInject.classList.remove('load');
+      btnInject.disabled = false;
+      const active = Object.values(state).filter(Boolean).length;
+      if(active === 0){
+        toast('Nenhuma função ativa', 'e');
+      } else {
+        toast('Injetado · ' + active + ' módulo(s)', 'ok');
+      }
+      // tenta abrir Free Fire (Android intent / deep link)
+      try {
+        window.location.href = 'freefireth://';
+        setTimeout(() => {
+          // fallback play store se o scheme não abrir
+          const a = document.createElement('a');
+          a.href = 'https://play.google.com/store/apps/details?id=com.dts.freefireth';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          // só se ainda estiver na página
+          if(!document.hidden) a.click();
+        }, 800);
+      } catch(e){}
+    }, 1400 + Math.random()*600);
+  });
+
+  // reset
+  document.getElementById('btnReset').addEventListener('click', () => {
+    keys.forEach(k => {
+      state[k] = false;
+      const el = document.querySelector('input[data-key="'+k+'"]');
+      if(el) el.checked = false;
+    });
+    document.getElementById('streamOverlay').classList.remove('on');
+    toast('Painel resetado');
+  });
+})();
+</script>
+</body>
+</html>
