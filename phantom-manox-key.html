@@ -1,0 +1,337 @@
+<!doctype html>
+<html data-api-prefix="" lang="pt-BR" data-style="neon">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b10">
+  <meta name="description" content="Phantom Web — seu painel privado de controle.">
+  <title>Phantom Web</title>
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=20261201-skins-1">
+  <script src="/i18n.js?v=20261201-skins-1" defer></script>
+  <script src="/vendor/qrcode.js?v=20261201-skins-1" defer></script>
+  <script src="/skins.js?v=20261201-skins-1" defer></script>
+  <script src="/esp-controls.js" defer></script>
+  <script src="/app.js?v=20261201-skins-1" defer></script>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Phantom"></head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9 4h6l1 3 3 1v8l-3 1-1 3H9l-1-3-3-1V8l3-1 1-3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-misc" viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-skins" viewBox="0 0 24 24"><path d="m4 7 4-3h8l4 3-2 5-2-1v10H8V11l-2 1L4 7Z"/><path d="M9 3c0 2 1 3 3 3s3-1 3-3M8 15h8"/></symbol>
+    <symbol id="i-part-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-part-head" viewBox="0 0 24 24"><path d="M4 15h16M5 15l2-8h10l2 8M9 7V4h6v3M3 19h18"/></symbol>
+    <symbol id="i-part-mask" viewBox="0 0 24 24"><path d="M3 8h18M5 8v4c0 4 5 4 5 0V8m4 0v4c0 4 5 4 5 0V8M10 10h4"/></symbol>
+    <symbol id="i-part-facepaint" viewBox="0 0 24 24"><path d="m14 3 7 7-9 9-7-7 9-9ZM5 12l-3 9 9-3M13 6l5 5"/></symbol>
+    <symbol id="i-part-top" viewBox="0 0 24 24"><path d="m4 7 4-3h8l4 3-2 5-2-1v10H8V11l-2 1L4 7Z"/><path d="M9 3c0 2 1 3 3 3s3-1 3-3"/></symbol>
+    <symbol id="i-part-bottom" viewBox="0 0 24 24"><path d="M7 3h10l-1 18h-4l-1-11-1 11H6L7 3Z"/><path d="M7 6h10M11 3v6"/></symbol>
+    <symbol id="i-part-shoes" viewBox="0 0 24 24"><path d="M3 16c4 0 5-2 6-7l4 3c2 2 4 3 8 4v4H3v-4Z"/><path d="M7 14h4M10 11l-2 2M13 13l-2 2"/></symbol>
+    <symbol id="i-part-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01M8 15c2 2 6 2 8 0"/></symbol>
+    <symbol id="i-part-suit" viewBox="0 0 24 24"><path d="m4 7 4-3h8l4 3-2 5-2-1v10H8V11l-2 1L4 7Z"/><path d="m9 15 2 2 4-5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="5"/><path d="m12 13 8 8m-4-4 3-3m-1 5 3-3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-5L3 8m0-5v5h5m-4 6a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 18v2m5-7v7m5-12v12m5-17v17"/></symbol>
+    <symbol id="i-freeze" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4m10-14-1 4 4 1"/></symbol>
+    <symbol id="i-damage" viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4Z"/><path d="M8 12h8m-4-4v8"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m6-13 5 5-5 5m-7-5h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Phantom Web">
+      <img src="/logo.svg?v=2" width="36" height="36" alt="">
+      <strong>phantom<span>WEB</span></strong>
+    </a>
+    <div class="header-actions">
+      <div id="serverStatus" class="server-status" role="status" data-i18n-aria="serverStatus">
+        <span id="serverFlag" class="server-flag" aria-hidden="true"><img id="brazilFlag" src="/assets/brazil.svg" width="28" height="21" alt="" hidden><svg id="serverGlobe" class="icon"><use href="#i-globe"/></svg></span>
+        <span class="server-copy"><strong id="serverCountry">Servidor</strong><small id="serverState">Localização indisponível</small></span>
+        <span id="serverPing" class="server-ping">—</span>
+      </div>
+      <div class="language-picker">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+        <label class="sr-only" for="languageSelect" data-i18n="language">Idioma</label>
+        <select id="languageSelect">
+          <option value="auto" data-i18n="autoLanguage">Automático</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="loginView" class="login-shell" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="login-emblem"><img src="/logo.svg?v=2" width="70" height="70" alt=""></div>
+        <span class="eyebrow" data-i18n="privateAccess">Painel Remote</span>
+        <h1 id="loginTitle" data-i18n="welcome">Bem-vindo ao Phantom.</h1>
+        <p class="muted login-intro" data-i18n="loginIntro">Tudo pronto. Entre com sua chave de acesso.</p>
+        <form id="loginForm" method="get" action="#" novalidate>
+          <div class="field">
+            <label for="accessKey" data-i18n="accessKey">Chave de acesso</label>
+            <div class="key-input-wrap">
+              <svg class="icon field-icon" aria-hidden="true"><use href="#i-key"/></svg>
+              <input id="accessKey" name="accessKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" data-i18n-placeholder="keyPlaceholder" placeholder="Cole sua chave aqui" required>
+              <button id="toggleKeyVisibility" class="key-visibility" type="button" aria-label="Mostrar chave" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button id="loginButton" class="button button-primary button-full" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="enter">Acessar painel</span></button>
+        </form>
+        <div class="login-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="keyOnly">Acesso privado, exclusivamente por chave.</span></div>
+      </div>
+      <div class="login-footer"><span>PHANTOM WEB</span></div>
+    </section>
+    <section id="dashboardView" class="dashboard" aria-labelledby="dashboardTitle" hidden>
+      <aside class="settings-launcher" data-i18n-aria="settings" aria-label="Configurações">
+        <button id="tabSettings" class="settings-trigger" type="button" aria-controls="settingsDrawer" aria-expanded="false" aria-haspopup="dialog" data-i18n-aria="openSettings" data-i18n-title="openSettings" aria-label="Expandir configurações"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </aside>
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Phantom">
+          <span class="nav-label" data-i18n="modules">MÓDULOS</span>
+          <nav class="panel-tabs" data-i18n-aria="navigation" aria-label="Navegação">
+            <button id="tabFunctions" class="panel-tab functions-link" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-aim"/></svg><span data-i18n="functions">Funções</span></button>
+            <button id="tabAim" class="panel-tab" aria-current="page" type="button" aria-controls="panelAim" data-panel="Aim"><svg class="icon" aria-hidden="true"><use href="#i-aim"/></svg><span>Aim</span></button>
+            <button id="tabVisual" class="panel-tab" type="button" aria-controls="panelVisual" data-panel="Visual"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Visual</span></button>
+            <button id="tabSkins" class="panel-tab" type="button" aria-controls="panelSkins" data-panel="Skins" hidden><svg class="icon" aria-hidden="true"><use href="#i-skins"/></svg><span data-i18n="skins">Skins</span></button>
+            <button id="tabMisc" class="panel-tab" type="button" aria-controls="panelMisc" data-panel="Misc"><svg class="icon" aria-hidden="true"><use href="#i-misc"/></svg><span>Misc</span></button>
+          </nav>
+          <section class="connection-card sidebar-connection" aria-labelledby="connectionTitle">
+            <div class="connection-main">
+              <div class="connection-heading">
+                <span id="connectionIcon" class="connection-icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M2 8.5a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/><path class="signal-strike" d="m3 3 18 18"/></svg>
+                </span>
+                <h2 id="connectionTitle" data-i18n="connection">Conexão</h2>
+              </div>
+              <div class="connection-meta"><span id="connectionBadge" class="status-badge status-checking" role="status">Verificando</span><small id="connectionPlatform"></small></div>
+              <p id="connectionDetail" class="muted">Verificando sua conexão…</p>
+              <small id="happPending" data-i18n="happPending" hidden>Perfil Happ pendente</small>
+              <div class="happ-actions">
+                <button type="button" id="copyHapp" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="happCopyLabel" aria-live="polite" data-i18n="copyHapp">Copiar link do Happ</span></button>
+                <button type="button" id="happQrButton" class="happ-icon-action" data-i18n-aria="happQr" data-i18n-title="happQr" aria-label="Mostrar QR Code" title="Mostrar QR Code" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h2v2h-2zM19 19h2v2h-2zM15 19h2v2h-2zM19 15h2v2h-2z"/></svg></button>
+              </div>
+            </div>
+            <button id="refreshButton" class="icon-button" type="button" data-i18n-aria="refresh" data-i18n-title="refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </section>
+          <div class="sidebar-signature"><img src="/logo.svg?v=2" width="24" height="24" alt=""><span>PHANTOM WEB</span></div>
+        </aside>
+        <div class="workspace-content">
+          <header class="dashboard-heading"><div class="page-title"><svg class="icon" aria-hidden="true"><use id="dashboardTitleIcon" href="#i-aim"/></svg><h1 id="dashboardTitle">Aim</h1></div></header>
+          <div id="functionsModule" class="functions-module">
+            <div id="moduleTabs" class="module-tabs" role="tablist" data-i18n-aria="functions" hidden>
+              <button id="moduleTabAim" type="button" role="tab" aria-controls="panelAim" aria-selected="true">Aim</button>
+              <button id="moduleTabVisual" type="button" role="tab" aria-controls="panelVisual" aria-selected="false" tabindex="-1">Visual</button>
+              <button id="moduleTabSkins" type="button" role="tab" aria-controls="panelSkins" aria-selected="false" tabindex="-1" data-i18n="skins" hidden>Skins</button>
+              <button id="moduleTabMisc" type="button" role="tab" aria-controls="panelMisc" aria-selected="false" tabindex="-1">Misc</button>
+            </div>
+          <section id="panelAim" class="module-panel" role="tabpanel" aria-labelledby="tabAim" tabindex="0">
+            <article class="control-card unified-aim">
+              <div class="aim-card">
+                <div class="control-item" data-control="precision_enabled">
+                  <label class="toggle-row" for="precisionEnabled"><span class="control-title"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-aim"/></svg></span><strong data-i18n="setting_precision_enabled">Aimbot Collider</strong></span><span class="switch"><input id="precisionEnabled" data-setting="precision_enabled" type="checkbox" role="switch" aria-controls="aimDetails"><span class="switch-track" aria-hidden="true"></span></span></label>
+                </div>
+                <div id="aimDetails" class="aim-details" hidden>
+                  <div class="aim-stage">
+                    <span class="stage-caption" data-i18n="targetPreview">REFERÊNCIA DE MIRA</span>
+                    <div class="aim-figure">
+                      <img src="/assets/aim-figure.png" width="1024" height="1536" alt="" draggable="false">
+                      <div id="aimMarker" class="aim-marker" aria-hidden="true"><span></span></div>
+                    </div>
+                    <div class="stage-baseline" aria-hidden="true"></div>
+                    <span id="targetRegion" class="target-region">Barriga</span>
+                  </div>
+                  <div class="control-item slider-item" data-control="precision">
+                    <div class="slider-label"><label for="precision" data-i18n="aimPosition">Posição da mira</label><output id="precisionValue" for="precision">—</output></div>
+                    <input id="precision" class="range" data-setting="precision" type="range" min="0.5" max="1" step="0.01" value="0.5" aria-describedby="aimHelp">
+                    <div class="range-bounds"><span><span data-i18n="belly">Barriga</span> · 0.00</span><span><span data-i18n="head">Cabeça</span> · 1.00</span></div>
+                    <p id="aimHelp" class="control-help" data-i18n="aimHelp">Ajuste o ponto entre a barriga e a cabeça.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="aim-secondary">
+                <div>
+                  <div class="control-item" data-control="impact_enabled">
+                    <label class="toggle-row" for="impactEnabled"><span class="control-title"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-damage"/></svg></span><strong data-i18n="setting_impact_enabled">Max damage</strong></span><span class="switch"><input id="impactEnabled" data-setting="impact_enabled" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></label>
+                  </div>
+                </div>
+                <div class="freeze-card">
+                  <div class="card-heading"><span class="card-icon" aria-hidden="true"><svg class="icon"><use href="#i-freeze"/></svg></span><h3>Freeze</h3></div>
+                  <div class="control-item" data-control="focus_fire"><label class="toggle-row" for="focusFire"><strong data-i18n="setting_focus_fire">Freezar ao disparar</strong><span class="switch"><input id="focusFire" data-setting="focus_fire" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></label></div>
+                  <div class="control-item" data-control="focus_sight"><label class="toggle-row" for="focusSight"><strong data-i18n="setting_focus_sight">Freezar ao mira</strong><span class="switch"><input id="focusSight" data-setting="focus_sight" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></label></div>
+                </div>
+              </div>
+            </article>
+          </section>
+          <section id="panelVisual" class="module-panel" role="tabpanel" aria-labelledby="tabVisual" tabindex="0" hidden>
+            <article class="control-card" id="visualControls">
+              <div class="control-item" data-control="vision"><div class="toggle-row"><span class="control-title"><label for="vision"><strong data-i18n="setting_vision">Chams</strong></label><span class="chams-help"><button id="chamsNotice" class="control-notice" type="button" aria-label="Aviso sobre Chams" aria-describedby="chamsTooltip" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5m0 3v.01"/></svg></button><span id="chamsTooltip" class="chams-tooltip" role="tooltip">O Chams é exibido em gravações de Replay</span></span></span><span class="switch"><input id="vision" data-setting="vision" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></div></div>
+            </article>
+          </section>
+          <section id="panelSkins" class="module-panel" role="tabpanel" aria-labelledby="tabSkins" tabindex="0" hidden>
+            <article class="control-card skins-shell">
+              <div class="skins-heading">
+                <div><span class="eyebrow" data-i18n="skinsCollection">COLEÇÃO</span><h3 data-i18n="skinsTitle">Roupas e acessórios</h3><p class="muted" data-i18n="skinsSubtitle">Explore as peças por categoria, raridade, nome ou ID.</p></div>
+                <div class="skins-heading-actions"><span id="skinTotal" class="skin-total">—</span></div>
+              </div>
+              <div class="skins-filters">
+                <div class="field"><label for="skinSearch" data-i18n="skinSearch">Pesquisar</label><input id="skinSearch" type="search" maxlength="100" autocomplete="off" data-i18n-placeholder="skinSearchPlaceholder" placeholder="Nome, ID ou ícone"></div>
+                <div class="field"><label id="skinCategoryLabel" for="skinCategory" data-i18n="skinCategory">Categoria</label><details id="skinCategoryMenu" class="skin-select-menu"><summary id="skinCategorySummary" aria-labelledby="skinCategoryLabel skinCategoryText"><span id="skinCategoryIcon" class="skin-part-icon" aria-hidden="true"></span><span id="skinCategoryText" data-i18n="skinAllCategories">Todas as categorias</span><span class="skin-select-chevron" aria-hidden="true">⌄</span></summary><div id="skinCategoryOptions" class="skin-category-options" role="listbox" aria-labelledby="skinCategoryLabel"></div></details><select id="skinCategory" hidden aria-hidden="true" tabindex="-1"></select></div>
+                <div class="field"><label for="skinRarity" data-i18n="skinRarity">Raridade</label><select id="skinRarity"></select></div>
+              </div>
+              <div id="skinStatus" class="skin-status" role="status" aria-live="polite" data-i18n="skinLoading">Carregando coleção…</div>
+              <div id="skinGrid" class="skins-grid"></div>
+              <div class="skins-pagination"><button id="skinPrev" class="button button-ghost button-small" type="button" data-i18n="skinPrevious">Anterior</button><span id="skinPage" class="muted">—</span><button id="skinNext" class="button button-ghost button-small" type="button" data-i18n="skinNext">Próxima</button></div>
+            </article>
+            <article id="skinDetail" class="control-card skin-detail" hidden>
+              <div id="skinDetailIcon" class="skin-detail-icon" aria-hidden="true"></div>
+              <div class="skin-detail-copy"><span class="eyebrow" data-i18n="skinSelected">PEÇA SELECIONADA</span><h3 id="skinDetailName"></h3><p id="skinDetailMeta" class="muted"></p><div class="skin-selection-summary"><strong id="skinSelectionCount" data-i18n="skinSelectionCount">0 peças selecionadas</strong><button id="skinClear" class="button button-ghost button-small" type="button" disabled data-i18n="skinClearSelection">Limpar seleção</button></div><div id="skinSelectionList" class="skin-selection-list"></div><div class="skin-detail-actions"><button id="skinApply" class="button button-primary" type="button" disabled data-i18n="skinApply">Aplicar Skin</button><button id="skinResetAll" class="button button-ghost" type="button" disabled data-i18n="skinResetAll">Limpar tudo</button><button id="skinPresetSave" class="button button-ghost" type="button" disabled data-i18n="skinSavePreset">Salvar perfil</button><button id="skinPresetApply" class="button button-ghost" type="button" disabled data-i18n="skinApplyPreset">Usar perfil salvo</button><button id="skinPresetDelete" class="button button-ghost" type="button" disabled data-i18n="skinDeletePreset">Excluir perfil salvo</button><span id="skinApplyStatus" class="skin-apply-status" role="status" aria-live="polite"></span><span id="skinPresetStatus" class="skin-apply-status" role="status" aria-live="polite"></span></div></div>
+            </article>
+          </section>
+          <section id="panelMisc" class="module-panel" role="tabpanel" aria-labelledby="tabMisc" tabindex="0" hidden>
+            <article class="control-card">
+              <div class="control-item" data-control="alok_speed"><label class="toggle-row" for="alokSpeed"><span class="control-title"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-speed"/></svg></span><strong>Speed</strong></span><span class="switch"><input id="alokSpeed" data-setting="alok_speed" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></label></div>
+              <div class="control-item" data-control="auto_revive"><label class="toggle-row" for="autoRevive"><span class="control-title"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></span><strong data-i18n="setting_auto_revive">Auto Revive</strong></span><span class="switch"><input id="autoRevive" data-setting="auto_revive" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span></span></label></div>
+            </article>
+          </section>
+
+          </div>
+        </div>
+      </div>
+      <footer class="dashboard-footer"><span id="lastUpdated">Status não atualizado</span></footer>
+    </section>
+  </main>
+
+  <dialog id="settingsDrawer" class="settings-drawer" aria-labelledby="settingsTitle">
+    <div class="drawer-header"><div><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><h2 id="settingsTitle" data-i18n="settings">Configurações</h2></div><button id="closeSettings" class="icon-button" type="button" data-i18n-aria="closeSettings" aria-label="Recolher configurações"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="drawer-content">
+      
+      <details class="settings-group"><summary><span data-i18n="appearance">Design</span><span class="group-chevron" aria-hidden="true">⌄</span></summary><div class="settings-group-content">                <div class="preference-field"><label for="styleSelect" data-i18n="style">Estilo</label><select id="styleSelect"><option value="neon">Neon</option><option value="classic" data-i18n="classic">Clássico</option><option value="module" data-i18n="unified">Unificado</option></select></div>
+                <div>
+                  <div class="preference-field"><label for="accentSelect" data-i18n="accent">Cor</label><select id="accentSelect"><option value="violet" data-i18n="violet">Lavanda</option><option value="mint" data-i18n="mint">Menta</option><option value="blue" data-i18n="blue">Azul</option></select></div>
+                </div>
+                <div class="preference-field"><label for="densitySelect" data-i18n="density">Espaçamento</label><select id="densitySelect"><option value="comfortable" data-i18n="comfortable">Confortável</option><option value="compact" data-i18n="compact">Compacto</option></select></div>
+
+              </div></details>
+                    <details id="accountActions" hidden class="settings-group"><summary><span data-i18n="account">Conta</span><span class="group-chevron" aria-hidden="true">⌄</span></summary><div class="settings-group-content">                <div class="account-profile"><span class="account-avatar" aria-hidden="true"><img src="/logo.svg?v=2" width="25" height="25" alt=""></span><div><span class="field-caption" data-i18n="keyUser">Usuário</span><strong id="accountName" class="account-name"></strong></div></div>
+                <div class="key-summary"><span class="field-caption" data-i18n="accessKey">Chave de acesso</span><code id="accountKey">••••••••••••</code><p class="control-help" data-i18n="protectedKey">Parte secreta protegida. A chave completa não é exibida pelo painel.</p></div>
+                <div class="account-buttons"><button id="logoutButton" class="button button-ghost button-small" type="button"><svg class="icon" aria-hidden="true"><use href="#i-exit"/></svg><span data-i18n="logout">Sair</span></button></div>
+              </div></details>
+                      <div class="appearance-footer"><button id="resetAppearance" class="button button-ghost button-small" type="button" data-i18n="resetAppearance">Redefinir visual</button></div>
+    </div>
+  </dialog>
+  <dialog id="happQrDialog" aria-labelledby="happQrTitle">
+    <div class="dialog-card happ-qr-card">
+      <div class="dialog-heading"><h2 id="happQrTitle" data-i18n="happQrTitle">Assinatura Happ</h2><button class="icon-button" data-close="happQrDialog" type="button" data-i18n-aria="close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p id="happQrStatus" class="muted" role="status"></p>
+      <canvas id="happQrCanvas" width="1" height="1" data-i18n-aria="happQrImage" aria-label="QR Code da assinatura" hidden></canvas>
+      <div class="dialog-actions"><button id="happQrCopy" class="button button-secondary" type="button" data-i18n="happQrCopy">Copiar link</button><button class="button button-primary" data-close="happQrDialog" type="button" data-i18n="done">Concluir</button></div>
+    </div>
+  </dialog>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"46818a8ba584412bb9168c26ad1a089e","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  const VALID_KEY = 'Manox-Key';
+  const STORAGE = 'phantom_manox_key';
+
+  const loginView = document.getElementById('loginView');
+  const dashView = document.getElementById('dashboardView');
+  const form = document.getElementById('loginForm');
+  const input = document.getElementById('accessKey');
+  const err = document.getElementById('loginError');
+  const btn = document.getElementById('loginButton');
+  const toggle = document.getElementById('toggleKeyVisibility');
+
+  function showDash() {
+    if (loginView) loginView.hidden = true;
+    if (dashView) dashView.hidden = false;
+    document.body.classList.add('authed');
+  }
+
+  function showLogin() {
+    if (loginView) loginView.hidden = false;
+    if (dashView) dashView.hidden = true;
+    document.body.classList.remove('authed');
+  }
+
+  function fail(msg) {
+    if (err) {
+      err.hidden = false;
+      err.textContent = msg || 'Chave inválida';
+    }
+    if (btn) btn.disabled = false;
+  }
+
+  function ok() {
+    try { localStorage.setItem(STORAGE, VALID_KEY); } catch (e) {}
+    if (err) err.hidden = true;
+    showDash();
+  }
+
+  // restore session
+  try {
+    if (localStorage.getItem(STORAGE) === VALID_KEY) {
+      showDash();
+    } else {
+      showLogin();
+    }
+  } catch (e) {
+    showLogin();
+  }
+
+  if (toggle && input) {
+    toggle.addEventListener('click', function () {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+      toggle.textContent = show ? 'Ocultar' : 'Mostrar';
+      input.focus();
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = (input && input.value || '').trim();
+      if (!key) {
+        fail('Digite sua chave de acesso');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      setTimeout(function () {
+        if (key === VALID_KEY) {
+          ok();
+        } else {
+          try { localStorage.removeItem(STORAGE); } catch (e) {}
+          fail('Chave inválida');
+        }
+        if (btn) btn.disabled = false;
+      }, 380);
+    });
+  }
+
+  // logout if present
+  const logout = document.getElementById('logoutButton');
+  if (logout) {
+    logout.addEventListener('click', function () {
+      try { localStorage.removeItem(STORAGE); } catch (e) {}
+      showLogin();
+      if (input) input.value = '';
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
